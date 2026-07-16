@@ -1,0 +1,30 @@
+Đáp án lựa chọn: Tôi chọn Phương án B.
+1. Phân tích lý do Phương án B tối ưu nhất
+Phương án B là một câu lệnh (Prompt) xuất sắc nhờ áp dụng trọn vẹn và chặt chẽ cấu trúc 5 thành phần cốt lõi của Prompt Engineering, giúp định hướng AI sinh mã nguồn chính xác ngay từ lượt đầu tiên:
+
+Vai trò (Role): "Đóng vai Senior Java Developer." – Việc gán vai trò này buộc AI kích hoạt vùng tri thức cấp cao về tư duy phòng thủ (Defensive Programming), Clean Code, đặt tên biến rõ nghĩa và xử lý ngoại lệ theo chuẩn công nghiệp thay vì viết code sơ sài.
+
+Mục tiêu tác vụ (Goal): "Nhiệm vụ: Viết class PaymentValidator kiểm tra tính hợp lệ của thẻ tín dụng." – Định nghĩa sản phẩm đầu ra rõ ràng, chỉ đích danh tên Class cần bàn giao để khớp với cấu trúc dự án.
+
+Ngữ cảnh (Context): "Hệ thống E-commerce, cần validate trước khi gửi API thanh toán." – Cung cấp bối cảnh hệ thống giúp AI nhận thức được tầm quan trọng của tính bảo mật và sự chính xác khi xử lý dữ liệu nhạy cảm trước khi gọi cổng thanh toán bên thứ ba.
+
+Ràng buộc (Constraint): Thiết lập ranh giới kỹ thuật vô cùng nghiêm ngặt bao gồm:
+
+Giới hạn công nghệ: "Dùng Java 17".
+
+Thuật toán bắt buộc: "triển khai thuật toán Luhn".
+
+Xử lý lỗi biên an toàn: "ném ra ngoại lệ IllegalArgumentException nếu thẻ rỗng hoặc chứa chữ cái".
+
+Định dạng đầu ra (Format): "Chỉ trả về mã nguồn Java trong một code block, không giải thích." – Loại bỏ hoàn toàn các đoạn hội thoại, lời chào hoặc văn bản thô thừa thãi, giúp lập trình viên có thể sao chép trực tiếp vào IDE để sử dụng.
+
+2. Phân tích nhược điểm và rủi ro của các phương án bị loại trừ
+❌ Phương án A: "Viết cho tôi một class Java tên là PaymentValidator để kiểm tra số thẻ tín dụng bằng thuật toán Luhn. Code ngắn gọn thôi nhé."
+Thiếu thành phần: Thiếu Role (Vai trò), Context (Ngữ cảnh), Format (Định dạng) và các Constraints nghiệp vụ an toàn.
+
+Rủi ro ảo tưởng (Hallucination) & Sai lệch: Cụm từ mơ hồ "Code ngắn gọn thôi nhé" cực kỳ nguy hiểm. AI sẽ ưu tiên tối giản dòng code bằng mọi giá. Hệ quả là nó sẽ bỏ qua hoàn toàn các bước kiểm tra dữ liệu biên (như chuỗi rỗng, chuỗi chứa chữ cái hoặc ký tự đặc biệt). Mã nguồn sinh ra có thể bị sập runtime do lỗi NullPointerException hoặc StringIndexOutOfBoundsException khi chạy thực tế, tạo ra nợ kỹ thuật lớn cho dự án TechShop.
+
+❌ Phương án C: "Tôi cần một đoạn code kiểm tra thẻ tín dụng. Hãy viết bằng Java và sinh thêm cả database SQL để lưu thông tin thẻ..."
+Sai lệch ngữ cảnh nghiêm trọng: Prompt này vi phạm nguyên tắc tập trung tác vụ khi ôm đồm quá nhiều yêu cầu không liên quan vào một câu lệnh (vừa viết thuật toán Luhn, vừa sinh SQL, vừa hướng dẫn cài đặt JDBC).
+
+Rủi ro bảo mật & Ảo tưởng: Việc yêu cầu sinh thêm database lưu thông tin thẻ vô tình kích hoạt AI tự phỏng đoán một cấu trúc schema có thể chứa các trường nhạy cảm (như lưu thô chuỗi số thẻ, mã CVV), vi phạm nghiêm trọng tiêu chuẩn bảo mật quốc tế PCI-DSS. Hơn nữa, việc bắt AI viết hướng dẫn JDBC dông dài sẽ làm loãng ngữ cảnh, khiến phần mã nguồn cốt lõi PaymentValidator không được tối ưu chuyên sâu và dễ sinh ra lỗi logic.
